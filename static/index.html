@@ -1,0 +1,855 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Household Electric Power | Hourly Forecast Dashboard</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+
+<body>
+
+<div class="dashboard">
+
+
+    <!-- ======================================
+         SIDEBAR
+    ======================================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+
+                <i data-lucide="house-plug"></i>
+
+                <span class="brand-bolt">ϟ</span>
+
+            </div>
+
+            <h2>
+                Household<br>
+                Electric Power
+            </h2>
+
+            <p>Time Series Analysis</p>
+
+        </div>
+
+
+        <nav class="side-nav">
+
+            <a href="#dashboard" class="nav-link active">
+
+                <i data-lucide="house"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="#forecast" class="nav-link">
+
+                <i data-lucide="chart-no-axes-combined"></i>
+
+                <span>Forecast</span>
+
+            </a>
+
+
+            <a href="#insights" class="nav-link">
+
+                <i data-lucide="lightbulb"></i>
+
+                <span>Insights</span>
+
+            </a>
+
+
+            <a href="#performance" class="nav-link">
+
+                <i data-lucide="chart-column-increasing"></i>
+
+                <span>Model Performance</span>
+
+            </a>
+
+
+            <a href="#about" class="nav-link">
+
+                <i data-lucide="info"></i>
+
+                <span>About</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="power-lines"></div>
+
+            <p>
+                <em>
+                    Smarter Energy,<br>
+                    A Brighter Tomorrow ⚡
+                </em>
+            </p>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ======================================
+         MAIN CONTENT
+    ======================================= -->
+
+    <main class="main-content">
+
+
+        <!-- ==================================
+             TOPBAR
+        =================================== -->
+
+        <header class="topbar">
+
+            <div class="top-left">
+
+                <div class="mini-logo">〽</div>
+
+                <div class="top-links">
+
+                    <a href="#dashboard">Analyze</a>
+
+                    <span>•</span>
+
+                    <a href="#forecast">Forecast</a>
+
+                    <span>•</span>
+
+                    <a href="#insights">Optimize</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="top-right">
+
+                <div class="date-display">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span id="dateRange">
+                        Loading...
+                    </span>
+
+                </div>
+
+
+                <button class="theme-btn" id="themeToggle">
+
+                    <i data-lucide="moon"></i>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ======================================
+             DASHBOARD
+        ======================================= -->
+
+        <section id="dashboard">
+
+
+            <!-- ==================================
+                 KPI CARDS
+            =================================== -->
+
+            <div class="stats-grid">
+
+
+                <!-- TOTAL ENERGY -->
+
+                <div class="stat-card gold">
+
+                    <div class="stat-icon">⚡</div>
+
+                    <div class="stat-info">
+
+                        <p>Total Energy Usage</p>
+
+                        <h2 id="totalEnergy">--</h2>
+
+                        <small>
+                            Historical energy consumption
+                        </small>
+
+                    </div>
+
+                    <div class="sparkline">〽</div>
+
+                </div>
+
+
+
+                <!-- AVERAGE POWER -->
+
+                <div class="stat-card blue">
+
+                    <div class="stat-icon">
+
+                        <i data-lucide="plug"></i>
+
+                    </div>
+
+                    <div class="stat-info">
+
+                        <p>Average Power</p>
+
+                        <h2 id="avgPower">--</h2>
+
+                        <small>
+                            Average hourly active power
+                        </small>
+
+                    </div>
+
+                    <div class="sparkline">〽</div>
+
+                </div>
+
+
+
+                <!-- PEAK LOAD -->
+
+                <div class="stat-card green">
+
+                    <div class="stat-icon">
+
+                        <i data-lucide="leaf"></i>
+
+                    </div>
+
+                    <div class="stat-info">
+
+                        <p>Peak Load</p>
+
+                        <h2 id="peakLoad">--</h2>
+
+                        <small>
+                            Maximum hourly active power
+                        </small>
+
+                    </div>
+
+                    <div class="sparkline">〽</div>
+
+                </div>
+
+
+
+                <!-- MIN LOAD -->
+
+                <div class="stat-card purple">
+
+                    <div class="stat-icon">
+
+                        <i data-lucide="chart-no-axes-column-increasing"></i>
+
+                    </div>
+
+                    <div class="stat-info">
+
+                        <p>Min Load</p>
+
+                        <h2 id="minLoad">--</h2>
+
+                        <small>
+                            Minimum hourly active power
+                        </small>
+
+                    </div>
+
+                    <div class="sparkline">〽</div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ======================================
+                 MAIN CHART + FORECAST
+            ======================================= -->
+
+            <div class="main-grid">
+
+
+                <!-- ACTUAL VS FORECAST CHART -->
+
+                <div class="panel consumption-panel">
+
+                    <div class="panel-header">
+
+                        <h2>
+
+                            <span class="heading-icon">▥</span>
+
+                            Hourly Electric Power Consumption
+
+                        </h2>
+
+
+                        <div class="legend">
+
+                            <span>
+
+                                <i class="dot yellow"></i>
+
+                                Actual
+
+                            </span>
+
+
+                            <span>
+
+                                <i class="dot blue-dot"></i>
+
+                                Forecast
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-container main-chart">
+
+                        <canvas id="mainChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     HOURLY FORECAST PANEL
+                =================================== -->
+
+                <div class="panel forecast-panel" id="forecast">
+
+
+                    <div class="panel-header">
+
+                        <h2>
+
+                            <span class="heading-icon">⚡</span>
+
+                            Hourly Future Prediction
+
+                        </h2>
+
+                    </div>
+
+
+
+                    <!-- FORECAST INPUT -->
+
+                    <div class="forecast-form">
+
+
+                        <label for="forecastDays">
+
+                            Enter Forecast Hours:
+
+                        </label>
+
+
+                        <input
+
+                            type="number"
+
+                            id="forecastDays"
+
+                            min="1"
+
+                            max="8760"
+
+                            value="24"
+
+                            placeholder="Enter hours"
+
+                        >
+
+
+                        <button id="predictBtn">
+
+                            <i data-lucide="rocket"></i>
+
+                            Predict
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <!-- FORECAST RESULT -->
+
+                    <div class="forecast-result">
+
+                        <div class="result-icon">▦</div>
+
+
+                        <div>
+
+                            <p id="forecastTitle">
+
+                                Future Hourly Forecast
+
+                            </p>
+
+
+                            <h2 id="forecastRange">
+
+                                Waiting for prediction
+
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- FORECAST LEGEND -->
+
+                    <div class="legend mini-legend">
+
+                        <span>
+
+                            <i class="dot yellow"></i>
+
+                            Actual
+
+                        </span>
+
+
+                        <span>
+
+                            <i class="dot blue-dot"></i>
+
+                            Forecast
+
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- FORECAST CHART -->
+
+                    <div class="chart-container mini-chart">
+
+                        <canvas id="forecastChart"></canvas>
+
+                    </div>
+
+
+
+                    <!-- FORECAST MESSAGE -->
+
+                    <p class="forecast-message" id="forecastMessage">
+
+                        Enter the number of hours and click Predict.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ======================================
+                 BOTTOM GRID
+            ======================================= -->
+
+            <div class="bottom-grid">
+
+
+                <!-- ==================================
+                     ENERGY DISTRIBUTION
+                =================================== -->
+
+                <div class="panel distribution-panel">
+
+
+                    <div class="panel-header">
+
+                        <h2>
+
+                            <span class="heading-icon">◉</span>
+
+                            Hourly Energy Usage Distribution
+
+                        </h2>
+
+                    </div>
+
+
+
+                    <div class="distribution-content">
+
+
+                        <div class="donut-container">
+
+                            <canvas id="distributionChart"></canvas>
+
+
+                            <div class="donut-center">
+
+                                <h2>100%</h2>
+
+                                <small>Usage</small>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="distribution-legend">
+
+
+                            <!-- DAY -->
+
+                            <div>
+
+                                <i class="dot blue-dot"></i>
+
+                                <p>
+
+                                    Day
+
+                                    <small>(6AM–12PM)</small>
+
+                                </p>
+
+                                <strong id="dayPercent">
+
+                                    --
+
+                                </strong>
+
+                            </div>
+
+
+
+                            <!-- EVENING -->
+
+                            <div>
+
+                                <i class="dot orange-dot"></i>
+
+                                <p>
+
+                                    Evening
+
+                                    <small>(12PM–6PM)</small>
+
+                                </p>
+
+                                <strong id="eveningPercent">
+
+                                    --
+
+                                </strong>
+
+                            </div>
+
+
+
+                            <!-- NIGHT -->
+
+                            <div>
+
+                                <i class="dot green-dot"></i>
+
+                                <p>
+
+                                    Night
+
+                                    <small>(6PM–6AM)</small>
+
+                                </p>
+
+                                <strong id="nightPercent">
+
+                                    --
+
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     MODEL PERFORMANCE
+                =================================== -->
+
+                <div class="panel performance-panel" id="performance">
+
+
+                    <div class="panel-header">
+
+                        <h2>
+
+                            <span class="heading-icon">▥</span>
+
+                            Model Performance
+
+                        </h2>
+
+                    </div>
+
+
+
+                    <div class="performance-grid">
+
+
+                        <div class="metric-box metric-blue">
+
+                            <p>Window Size (Hours)</p>
+
+                            <h2 id="windowSize">--</h2>
+
+                        </div>
+
+
+
+                        <div class="metric-box metric-green">
+
+                            <p>Total Records</p>
+
+                            <h2 id="recordCount">--</h2>
+
+                        </div>
+
+
+
+                        <div class="metric-box metric-purple">
+
+                            <p>Last Actual Value</p>
+
+                            <h2 id="lastValue">--</h2>
+
+                        </div>
+
+
+
+                        <div class="metric-box metric-gold">
+
+                            <p>Forecast Method</p>
+
+                            <h2 id="method">--</h2>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     KEY INSIGHTS
+                =================================== -->
+
+                <div class="panel insights-panel" id="insights">
+
+
+                    <div class="panel-header">
+
+                        <h2>
+
+                            <span class="heading-icon">💡</span>
+
+                            Key Insights
+
+                        </h2>
+
+                    </div>
+
+
+
+                    <div class="insight-list">
+
+
+                        <div class="insight-item">
+
+                            <i data-lucide="circle-check"></i>
+
+                            <p id="insight1">
+
+                                Analyzing hourly consumption...
+
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="insight-item">
+
+                            <i data-lucide="circle-check"></i>
+
+                            <p id="insight2">
+
+                                Calculating hourly peak consumption...
+
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="insight-item">
+
+                            <i data-lucide="circle-check"></i>
+
+                            <p id="insight3">
+
+                                Ready for hourly forecasting.
+
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ======================================
+             ABOUT PROJECT
+        ======================================= -->
+
+        <section id="about" class="about-panel panel">
+
+
+            <h2>About This Project</h2>
+
+
+            <p>
+
+                Household Electric Power Forecasting is a Time Series
+                Analysis project that uses an LSTM Deep Learning model
+                to analyze historical hourly electricity consumption
+                and predict future power usage. The system uses
+                recursive forecasting to generate hourly predictions
+                through a FastAPI-based interactive dashboard.
+
+            </p>
+
+
+
+            <div class="about-tags">
+
+                <span>Python</span>
+
+                <span>Pandas</span>
+
+                <span>TensorFlow</span>
+
+                <span>LSTM</span>
+
+                <span>FastAPI</span>
+
+                <span>Chart.js</span>
+
+                <span>Hourly Forecasting</span>
+
+                <span>Time Series</span>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ======================================
+             FOOTER
+        ======================================= -->
+
+        <footer>
+
+            Household Electric Power Forecasting |
+
+            Powered by LSTM & FastAPI |
+
+            Hourly Forecasting
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- ======================================
+     JAVASCRIPT
+======================================= -->
+
+<script src="/static/script.js"></script>
+
+
+</body>
+
+</html>
